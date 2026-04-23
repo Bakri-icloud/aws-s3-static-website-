@@ -1,10 +1,34 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>My First AWS Website</title>
+    <title>AWS Project - Lambda Integration</title>
 </head>
 <body>
-<h1>Hello from AWS S3!</h1>
- <p>This is my first cloud project</p>
+    <h1>AWS S3 & Lambda Integration</h1>
+    <p>Click the button below to fetch data from your API:</p>
+    
+    <button onclick="callAPI()">Call Lambda API</button>
+    
+    <h2 id="msg" style="color: green;"></h2>
+
+    <script>
+        function callAPI() {
+            // Your API Gateway Endpoint
+            const apiUrl = 'https://5v9mct2yxd.execute-api.us-east-2.amazonaws.com/default/my-first-api';
+
+            document.getElementById('msg').innerText = "Loading...";
+
+            fetch(apiUrl)
+                .then(response => response.json())
+                .then(data => {
+                    // This will display the "Hello from Lambda!" message
+                    document.getElementById('msg').innerText = data;
+                })
+                .catch(error => {
+                    document.getElementById('msg').innerText = "Error: Connection Failed";
+                    console.error('Error:', error);
+                });
+        }
+    </script>
 </body>
 </html>
